@@ -1,0 +1,233 @@
+/* =========================================================
+   ORBITA PAY — Identidade Visual
+   Paleta: Verde-petróleo (#0F3D3E) + Verde-lima (#9EF01A) + Areia (#F6F3EC)
+   Tipografia: Sora (títulos) + Inter (corpo)
+========================================================= */
+
+:root {
+  --opay-dark: #0F3D3E;
+  --opay-dark-2: #14524F;
+  --opay-lime: #9EF01A;
+  --opay-lime-soft: #D8F46B;
+  --opay-sand: #F6F3EC;
+  --opay-ink: #102A2B;
+  --opay-muted: #6E8482;
+  --opay-danger: #FF6B6B;
+  --opay-radius-lg: 28px;
+  --opay-radius-md: 18px;
+  --opay-radius-sm: 12px;
+}
+
+* {
+  font-family: 'Inter', sans-serif;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Sora', sans-serif;
+}
+
+body {
+  background-color: var(--opay-sand);
+  color: var(--opay-ink);
+}
+
+/* ---------- Scrollbar discreta ---------- */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: #cfd9d3; border-radius: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  background: linear-gradient(180deg, var(--opay-dark) 0%, #0a2b2c 100%);
+  border-radius: 0 var(--opay-radius-lg) var(--opay-radius-lg) 0;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--opay-radius-sm);
+  color: #C9D9D6;
+  font-weight: 500;
+  font-size: 14px;
+  transition: background .2s ease, color .2s ease;
+}
+
+.nav-item:hover {
+  background: rgba(158, 240, 26, 0.08);
+  color: var(--opay-lime-soft);
+}
+
+.nav-item.active {
+  background: var(--opay-lime);
+  color: var(--opay-dark);
+  box-shadow: 0 8px 20px -6px rgba(158, 240, 26, 0.6);
+}
+
+/* ---------- Cards padrão ---------- */
+.card {
+  background: #ffffff;
+  border-radius: var(--opay-radius-md);
+  border: 1px solid #ECEAE2;
+  box-shadow: 0 4px 24px -8px rgba(15, 61, 62, 0.06);
+}
+
+.card-soft {
+  background: #FBFAF6;
+  border-radius: var(--opay-radius-sm);
+  border: 1px solid #ECEAE2;
+}
+
+/* ---------- Cartão de saldo (hero) ---------- */
+.balance-card {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 110% -10%, var(--opay-lime) 0%, transparent 45%),
+              linear-gradient(135deg, var(--opay-dark) 0%, #0a2b2c 100%);
+  border-radius: var(--opay-radius-lg);
+  color: var(--opay-sand);
+}
+
+.balance-card::before {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  border: 1px solid rgba(158, 240, 26, 0.25);
+  top: -90px;
+  right: -90px;
+}
+
+.balance-card::after {
+  content: "";
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 1px solid rgba(158, 240, 26, 0.18);
+  top: -40px;
+  right: -40px;
+}
+
+/* ---------- Chip de status ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.chip-in { background: #E8F9DB; color: #4C8C12; }
+.chip-out { background: #FDEAEA; color: #C94343; }
+
+/* ---------- Ícone circular de transação ---------- */
+.tx-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+/* ---------- Botão de ação rápida ---------- */
+.quick-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 8px;
+  border-radius: var(--opay-radius-sm);
+  background: #FBFAF6;
+  border: 1px solid #ECEAE2;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.quick-action:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px -10px rgba(15, 61, 62, 0.25);
+}
+
+.quick-action .qa-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--opay-dark);
+  color: var(--opay-lime);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+/* ---------- Botão primário padrão ---------- */
+.btn-primary {
+  background: var(--opay-lime);
+  color: var(--opay-dark);
+  font-weight: 700;
+  border-radius: var(--opay-radius-sm);
+  padding: 10px 20px;
+  transition: filter .15s ease;
+}
+.btn-primary:hover { filter: brightness(0.95); }
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid #DCE3DF;
+  color: var(--opay-ink);
+  border-radius: var(--opay-radius-sm);
+  padding: 10px 20px;
+  font-weight: 600;
+}
+
+/* ---------- Barra de progresso de meta ---------- */
+.goal-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: #ECEAE2;
+  overflow: hidden;
+}
+.goal-bar > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--opay-lime) 0%, var(--opay-dark-2) 100%);
+  border-radius: 999px;
+}
+
+/* ---------- Mobile bottom nav ---------- */
+.mobile-nav {
+  background: var(--opay-dark);
+  border-radius: 22px 22px 0 0;
+}
+
+.mobile-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 10px;
+  color: #9FB3B0;
+}
+
+.mobile-nav-item.active { color: var(--opay-lime); }
+
+/* ---------- Avatar ---------- */
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--opay-lime);
+  color: var(--opay-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+}
